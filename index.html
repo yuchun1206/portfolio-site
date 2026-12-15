@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>古羽君｜個人簡歷</title>
   <style>
+
+  .jp-skills-list { display: grid; gap: 18px; }
+  .jp-skill-row { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 6px; }
+  .jp-skill-val { color: var(--ai); font-family: Consolas, monospace; }
+  .jp-track { height: 6px; background: #ece7dc; border-radius: 2px; overflow: hidden; }
+  .jp-fill { height: 100%; background: var(--ai); border-radius: 2px; transition: width 0.4s ease; }
     :root {
       --washi: #f9f7f2;
       --paper: #fffdf9;
@@ -391,12 +397,22 @@
     </section>
 
     <!-- 2. 技能展示區（第 4 步 A/B 測試時替換） -->
-    <section id="skills">
-      <h2>技能展示・Skills</h2>
-      <div class="skills-box">
-        <p style="color: var(--muted); font-size: 0.92rem;">技能區塊建置中（將於 A/B 測試分支分別實作進度條與標籤雲版本）。</p>
-      </div>
-    </section>
+<section id="skills">
+  <h2>技能展示・Skills</h2>
+  <div class="skills-box jp-skills-list">
+    <div>
+      <div class="jp-skill-row"><span>手繪插畫與平面設計</span><span class="jp-skill-val">85%</span></div>
+      <div class="jp-track"><div class="jp-fill" style="width: 85%;"></div></div>
+    </div>
+    <div>
+      <div class="jp-skill-row"><span>HTML / CSS 響應式網頁排版</span><span class="jp-skill-val">80%</span></div>
+      <div class="jp-track"><div class="jp-fill" style="width: 80%;"></div></div>
+    </div>
+    <div>
+      <div class="jp-skill-row"><span>實驗觀察紀錄與資料整理</span><span class="jp-skill-val">75%</span></div>
+      <div class="jp-track"><div class="jp-fill" style="width: 75%;"></div></div>
+    </div>
+  </div>
 
     <!-- 3. 經歷時間軸 -->
     <section id="timeline">

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古羽君｜個人簡歷</title>
+  <style>
+    :root {
+      --washi: #f9f7f2;
+      --paper: #fffdf9;
+      --ink: #262522;
+      --muted: #6e6960;
+      --ai: #3b5978;
+      --ai-soft: #eef2f6;
+      --line: #e4dfd3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--washi);
+      color: var(--ink);
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+    }
+
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(249, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: color 0.25s ease, transform 0.25s ease;
+      display: inline-block;
+    }
+
+    .nav-links a:hover {
+      color: var(--ai);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 88px;
+    }
+
+    section {
+      margin-bottom: 68px;
+      scroll-margin-top: 84px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      letter-spacing: 0.06em;
+    }
+
+    /* 1. 個人資訊區塊 */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 36px 32px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hero:hover {
+      transform: translateY(-2px);
+      border-color: #cfc8b8;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: var(--ai-soft);
+      border: 1px solid #c5d1de;
+      color: var(--ai);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .hero-tag {
+      font-size: 0.8rem;
+      color: var(--ai);
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .contact-chip {
+      text-decoration: none;
+      font-size: 0.86rem;
+      color: var(--ink);
+      background: var(--washi);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .contact-chip:hover {
+      border-color: var(--ai);
+      color: var(--ai);
+      background: var(--ai-soft);
+    }
+
+    /* 2. 技能區容器 */
+    .skills-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 28px;
+    }
+
+    /* 3. 經歷時間軸 */
+    .timeline {
+      border-left: 1px solid #cfc8b8;
+      padding-left: 24px;
+      margin-left: 8px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 20px 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(4px);
+      border-color: var(--ai);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 26px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ai);
+    }
+
+    .period {
+      font-size: 0.82rem;
+      color: var(--ai);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* 4. 專案作品集（含作品照片） */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--ai);
+      box-shadow: 0 8px 20px rgba(38, 37, 34, 0.06);
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--line);
+      background: #efeae0;
+    }
+
+    .project-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .project-stage {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--ai);
+      background: var(--ai-soft);
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .project-role {
+      margin-top: 10px;
+      color: var(--ink) !important;
+      font-size: 0.86rem !important;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 28px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      letter-spacing: 0.04em;
+    }
+
+    /* 手機版響應式（寬度小於 600px） */
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 18px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 0.86rem;
+      }
+
+      main {
+        padding: 32px 18px 64px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 26px 20px;
+        gap: 18px;
+      }
+
+      .contact-list {
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 1.4rem;
+      }
+
+      h2 {
+        font-size: 1.18rem;
+      }
+
+      .project-thumb {
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="主導覽列">
+      <a class="brand" href="#about">古羽君・簡歷</a>
+      <ul class="nav-links">
+        <li><a href="#about">個人資訊</a></li>
+        <li><a href="#skills">技能展示</a></li>
+        <li><a href="#timeline">經歷時間軸</a></li>
+        <li><a href="#projects">專案作品</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. 個人資訊區塊 -->
+    <section id="about">
+      <div class="hero">
+        <div class="avatar" aria-hidden="true">羽君</div>
+        <div>
+          <div class="hero-tag">PERSONAL PORTFOLIO</div>
+          <h1>古羽君（Yu-Jun Gu）</h1>
+          <p>大一學生｜喜歡在科學觀察與手作插畫之間尋找平衡。</p>
+          <div class="contact-list">
+            <a class="contact-chip" href="mailto:candice6021@gmail.com">Email：candice6021@gmail.com</a>
+            <a class="contact-chip" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 技能展示區（第 4 步 A/B 測試時替換） -->
+    <section id="skills">
+      <h2>技能展示・Skills</h2>
+      <div class="skills-box">
+        <p style="color: var(--muted); font-size: 0.92rem;">技能區塊建置中（將於 A/B 測試分支分別實作進度條與標籤雲版本）。</p>
+      </div>
+    </section>
+
+    <!-- 3. 經歷時間軸 -->
+    <section id="timeline">
+      <h2>經歷時間軸・Timeline</h2>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="period">國中時期</div>
+          <h3>生活科技工藝實作：壓克力雷雕夜燈</h3>
+          <p>結合古典詩詞「桃之夭夭，灼灼其華」與人物線稿，完成壓克力板雕刻與木質底座組裝。</p>
+        </article>
+        <article class="timeline-item">
+          <div class="period">高中時期</div>
+          <h3>生物顯微觀察實驗與手繪創作</h3>
+          <p>在實驗課操作光學顯微鏡與目鏡測微器進行樣本紀錄，並持續進行角色插畫與團扇手繪。</p>
+        </article>
+        <article class="timeline-item">
+          <div class="period">大一時期</div>
+          <h3>網頁前端基礎與 Git 版本控制學習</h3>
+          <p>學習 HTML、CSS 響應式排版與 JavaScript 互動設計，建立個人作品集並透過 GitHub 管理版本。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 專案作品集（對應你提供的 3 張照片） -->
+    <section id="projects">
+      <h2>專案作品集・Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <img class="project-thumb" src="images/microscope.jpg" alt="高中顯微鏡細胞與測微器觀察" />
+          <div class="project-body">
+            <div>
+              <span class="project-stage">高中作品</span>
+              <h3>顯微鏡樣本觀察與尺寸測量</h3>
+              <p>透過光學顯微鏡搭配目鏡測微器刻度，觀察組織樣本型態並紀錄微觀構造細節。</p>
+              <p class="project-role"><strong>角色分工：</strong>玻片對焦觀察、刻度量測與實驗影像紀錄</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-thumb" src="images/fan-art.jpg" alt="高中手繪角色團扇創作" />
+          <div class="project-body">
+            <div>
+              <span class="project-stage">高中作品</span>
+              <h3>手繪角色插畫圓扇</h3>
+              <p>以單色墨線在圓形布面上繪製角色神情與日文手寫字樣，呈現乾淨俐落的線條層次。</p>
+              <p class="project-role"><strong>角色分工：</strong>獨立構圖、人物線稿繪製與文字排版</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-thumb" src="images/acrylic-lamp.jpg" alt="國中桃之夭夭壓克力雷雕夜燈" />
+          <div class="project-body">
+            <div>
+              <span class="project-stage">國中作品</span>
+              <h3>「桃之夭夭」壓克力雕刻小夜燈</h3>
+              <p>將《詩經》名句「桃之夭夭，灼灼其華」結合原創插畫刻於壓克力板，搭配暖光木座展現光影線條。</p>
+              <p class="project-role"><strong>角色分工：</strong>圖文版面設計、雕刻圖檔製作與燈座組裝</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 古羽君</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", function (e) {
+        const href = this.getAttribute("href");
+        if (href && href.length > 1) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>古羽君｜個人簡歷</title>
   <style>
+
+  .jp-tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .jp-pill { padding: 7px 15px; border: 1px solid #d4cdc0; border-radius: 999px; background: var(--washi); color: var(--ink); font-size: 0.9rem; transition: all 0.2s ease; }
+  .jp-pill.main-skill { border-color: var(--ai); color: var(--ai); background: var(--ai-soft); font-weight: 500; }
+  .jp-pill:hover { transform: translateY(-2px); border-color: var(--ai); }
+</style>
     :root {
       --washi: #f9f7f2;
       --paper: #fffdf9;
@@ -380,7 +386,7 @@
         <div class="avatar" aria-hidden="true">羽君</div>
         <div>
           <div class="hero-tag">PERSONAL PORTFOLIO</div>
-          <h1>古羽君（Yu-Jun Gu）</h1>
+          <h1>古羽君（Yu-chun Ku）</h1>
           <p>大一學生｜喜歡在科學觀察與手作插畫之間尋找平衡。</p>
           <div class="contact-list">
             <a class="contact-chip" href="mailto:candice6021@gmail.com">Email：candice6021@gmail.com</a>
@@ -390,13 +396,16 @@
       </div>
     </section>
 
-    <!-- 2. 技能展示區（第 4 步 A/B 測試時替換） -->
-    <section id="skills">
-      <h2>技能展示・Skills</h2>
-      <div class="skills-box">
-        <p style="color: var(--muted); font-size: 0.92rem;">技能區塊建置中（將於 A/B 測試分支分別實作進度條與標籤雲版本）。</p>
-      </div>
-    </section>
+<section id="skills">
+  <h2>技能展示・Skills</h2>
+  <div class="skills-box jp-tag-cloud">
+    <span class="jp-pill main-skill">手繪插畫與平面設計</span>
+    <span class="jp-pill main-skill">HTML / CSS 響應式排版</span>
+    <span class="jp-pill">實驗觀察與測微紀錄</span>
+    <span class="jp-pill">工藝雷射雕刻設計</span>
+    <span class="jp-pill">Git 版本控制</span>
+  </div>
+</section>
 
     <!-- 3. 經歷時間軸 -->
     <section id="timeline">
